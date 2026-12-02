@@ -1,0 +1,48 @@
+## 1. Linear Search
+```mermaid
+flowchart TD
+    A([Mulai]) --> B[/Input arr, target/]
+    B --> C[i = 0, langkah = 0]
+    C --> D{i < panjang arr?}
+    D -- Tidak --> E[/Return indeks: -1, langkah/]
+    D -- Ya --> F[langkah = langkah + 1]
+    F --> G{arr i == target?}
+    G -- Ya --> H[/Return indeks: i, langkah/]
+    G -- Tidak --> I[i = i + 1]
+    I --> D
+    E --> J([Selesai])
+    H --> J
+    
+    flowchart TD
+    A([Mulai]) --> B[/Input arr, target/]
+    B --> C[kiri = 0, kanan = panjang arr - 1, langkah = 0]
+    C --> D{kiri <= kanan?}
+    D -- Tidak --> E[/Return indeks: -1, langkah/]
+    D -- Ya --> F[langkah++, tengah = floor kiri+kanan / 2]
+    F --> G{arr tengah == target?}
+    G -- Ya --> H[/Return indeks: tengah, langkah/]
+    G -- Tidak --> I{arr tengah < target?}
+    I -- Ya --> J[kiri = tengah + 1]
+    I -- Tidak --> K[kanan = tengah - 1]
+    J --> D
+    K --> D
+    E --> L([Selesai])
+    H --> L
+
+    flowchart TD
+    A([Mulai]) --> B[/Input arr/]
+    B --> C[Salin arr ke a, i = 0]
+    C --> D{i < panjang a - 1?}
+    D -- Tidak --> E[/Return hasil: a/]
+    D -- Ya --> F[adaTukar = false, j = 0]
+    F --> G{j < panjang a - 1 - i?}
+    G -- Tidak --> H{adaTukar == false?}
+    H -- Ya --> E
+    H -- Tidak --> I[i = i + 1]
+    I --> D
+    G -- Ya --> J{a j > a j+1 ?}
+    J -- Ya --> K[Tukar a j & a j+1, adaTukar = true]
+    J -- Tidak --> L[j = j + 1]
+    K --> L
+    L --> G
+    E --> M([Selesai])
